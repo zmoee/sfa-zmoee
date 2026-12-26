@@ -1,0 +1,53 @@
+diff --git a/app/src/main/java/io/nekohasekai/sfa/compose/screen/dashboard/GroupsCard.kt b/app/src/main/java/io/nekohasekai/sfa/compose/screen/dashboard/GroupsCard.kt
+index ff945c7..59e99be 100644
+--- a/app/src/main/java/io/nekohasekai/sfa/compose/screen/dashboard/GroupsCard.kt
++++ b/app/src/main/java/io/nekohasekai/sfa/compose/screen/dashboard/GroupsCard.kt
+@@ -293,6 +293,7 @@ private fun GroupsCardContent(
+                                 isSelectable = group.selectable,
+                                 isLast = index == rowCount - 1,
+                                 palette = palette,
++                                isTesting = uiState.testingGroups.contains(groupTag),
+                                 onItemSelected = { itemTag -> onItemSelected(groupTag, itemTag) },
+                                 onItemUrlTest = onItemUrlTest,
+                                 modifier = Modifier.animateItem(),
+@@ -506,6 +507,7 @@ private fun GroupItemRow(
+     isSelectable: Boolean,
+     isLast: Boolean,
+     palette: UrlTestPalette,
++    isTesting: Boolean = false,
+     onItemSelected: (String) -> Unit,
+     onItemUrlTest: (String) -> Unit,
+     modifier: Modifier = Modifier,
+@@ -539,6 +541,7 @@ private fun GroupItemRow(
+                     isSelected = item.tag == selectedTag,
+                     isSelectable = isSelectable,
+                     palette = palette,
++                    isTesting = isTesting,
+                     onClick = { onItemSelected(item.tag) },
+                     onUrlTest = { onItemUrlTest(item.tag) },
+                     modifier = Modifier.weight(1f),
+@@ -555,6 +558,7 @@ private fun ProxyChip(
+     isSelected: Boolean,
+     isSelectable: Boolean,
+     palette: UrlTestPalette,
++    isTesting: Boolean = false,
+     onClick: () -> Unit,
+     onUrlTest: () -> Unit,
+     modifier: Modifier = Modifier,
+@@ -614,7 +618,15 @@ private fun ProxyChip(
+                         overflow = TextOverflow.Ellipsis,
+                         modifier = Modifier.weight(1f),
+                     )
+-                    if (item.urlTestDelay > 0) {
++                    if (isTesting) {
++                        CircularProgressIndicator(modifier = Modifier.size(12.dp), strokeWidth = 2.dp)
++                        Text(
++                            text = "测速中",
++                            style = MaterialTheme.typography.labelSmall,
++                            fontWeight = FontWeight.SemiBold,
++                            color = MaterialTheme.colorScheme.primary,
++                        )
++                    } else if (item.urlTestDelay > 0) {
+                         Text(
+                             text = "${item.urlTestDelay}ms",
+                             style = MaterialTheme.typography.labelSmall,
