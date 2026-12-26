@@ -31,9 +31,11 @@ jobs:
         run: |
           cd sfa
           git submodule update --init --recursive || true
+          keytool -genkeypair -keystore app/release.keystore -storepass zmoee123 -keypass zmoee123 -alias zmoee -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=zmoee" -storetype PKCS12
           ./gradlew assembleOtherRelease
         env:
           ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
+          LOCAL_PROPERTIES: "S0VZU1RPUkVfUEFTUz16bW9lZTEyMwpBTElBU19OQU1FPXptb2VlCkFMSUFTX1BBU1M9em1vZWUxMjMK"
       - uses: actions/upload-artifact@v4
         with:
           name: SFA-zmoee-apk
