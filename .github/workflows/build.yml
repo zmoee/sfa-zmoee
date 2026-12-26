@@ -8,8 +8,8 @@ jobs:
       - name: Clone sing-box and SFA
         run: |
           git clone --depth 1 -b v1.14.11 https://github.com/SagerNet/sing-box.git
-          git clone --depth 1 https://github.com/SagerNet/sing-box-for-android.git sfa
-          cd sfa && git apply ../urltest-loading.patch
+          git clone https://github.com/SagerNet/sing-box-for-android.git sfa
+          cd sfa && git checkout -q 7c8204b4ae8dcb27b58c549ab5c37984d7703682 && git apply ../urltest-loading.patch
       - uses: actions/setup-go@v5
         with: { go-version: '1.26.12', cache: false }
       - uses: nttld/setup-ndk@v1
@@ -31,7 +31,7 @@ jobs:
         run: |
           cd sfa
           git submodule update --init --recursive || true
-          ./gradlew assembleOtherArm64Release || ./gradlew assembleOtherRelease || ./gradlew tasks --all | grep -i assemble
+          ./gradlew assembleOtherRelease
         env:
           ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
       - uses: actions/upload-artifact@v4
