@@ -20,6 +20,8 @@ jobs:
       - name: Build libbox arm64
         run: |
           cd sing-box
+          make lib_install
+          export PATH="$PATH:$(go env GOPATH)/bin"
           go run ./cmd/internal/build_libbox -target android -platform android/arm64
           mkdir -p ../sfa/app/libs
           cp libbox.aar libbox-legacy.aar ../sfa/app/libs/ || cp *.aar ../sfa/app/libs/
